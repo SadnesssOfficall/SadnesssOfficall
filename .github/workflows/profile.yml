@@ -1,0 +1,56 @@
+name: profile
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/**"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Ivy snake from contributions
+        uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            dist/ivy-dark.svg?palette=github-dark&color_snake=#f5c27a&color_dots=#161a14,#1e3a20,#2f5a31,#4f8048,#7fae5f&color_dot_border=#0b0c0a
+            dist/ivy-light.svg?palette=github-light&color_snake=#b07a2a&color_dots=#e6e0d2,#c7d8b6,#8db47a,#58864f,#3f6b3c&color_dot_border=#f5f1e8
+
+      - name: Stats and languages cards
+        env:
+          GH_TOKEN: ${{ secrets.STATS_TOKEN || secrets.GITHUB_TOKEN }}
+          GH_USER: ${{ github.repository_owner }}
+          OUT_DIR: dist
+        run: python .github/scripts/stats.py
+
+      - name: Publish cards to output branch
+        uses: crazy-max/ghaction-github-pages@v4
+        with:
+          target_branch: output
+          build_dir: dist
+          commit_message: update profile cards
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Latest Sorvia blog posts
+        run: |
+          python .github/scripts/blog.py
+          if ! git diff --quiet README.md; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -am "update journal"
+            git push
+          fi
