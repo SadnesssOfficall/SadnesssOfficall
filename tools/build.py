@@ -315,7 +315,6 @@ if __name__ == "__main__":
         title(th, "work", "WORK", "THINGS I BUILD AT SORVIA")
         title(th, "stack", "STACK", "TOOLS OF THE TRADE")
         title(th, "pulse", "PULSE", "LIVE FROM GITHUB")
-        title(th, "journal", "JOURNAL", "LATEST FROM THE SORVIA BLOG")
         title(th, "about", "ABOUT", "THE PERSON BEHIND IT")
         for p in PROJECTS:
             card(th, p)
