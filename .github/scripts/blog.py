@@ -40,9 +40,10 @@ def main():
             continue
         t = re.search(r"<title>(.*?)</title>", page, re.S)
         title = html.unescape(t.group(1)).split(" — ")[0].split(" | ")[0].strip() if t else url.rsplit("/", 1)[-1]
-        d = re.search(r'"datePublished"\s*:\s*"(\d{4}-\d{2}-\d{2})', page)
-        day = d.group(1) if d else ""
-        rows.append((day, f"- [{title}]({url})" + (f" <sub>· {day}</sub>" if day else "")))
+        d = re.search(r'"datePublished"\s*:\s*"([^"]+)"', page)
+        stamp = d.group(1) if d else ""
+        day = stamp[:10]
+        rows.append(((stamp, url), f"- [{title}]({url})" + (f" <sub>· {day}</sub>" if day else "")))
     if not rows:
         print("no posts")
         return 0

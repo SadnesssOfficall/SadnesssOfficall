@@ -79,10 +79,10 @@ Web, hosting, Minecraft & FiveM, and SaaS products that people actually run thei
 
 <!-- JOURNAL:START -->
 - [VPS Nedir? Paylaşımlı Hostingden VPS'e Ne Zaman Geçilir](https://sorvia.net/blog/vps-nedir) <sub>· 2026-11-27</sub>
-- [En İyi Minecraft Sunucu Eklentileri (Paper/Spigot) Rehberi](https://sorvia.net/blog/en-iyi-minecraft-sunucu-eklentileri) <sub>· 2026-11-25</sub>
-- [Minecraft Sunucu Güvenliği: online-mode, OP, RCON ve Daha Fazlası](https://sorvia.net/blog/minecraft-sunucu-guvenligi) <sub>· 2026-11-25</sub>
 - [Discord Botu Nasıl Yapılır? Node.js ve discord.js Rehberi](https://sorvia.net/blog/discord-botu-nasil-yapilir) <sub>· 2026-11-25</sub>
 - [cPanel Nedir, Nasıl Kullanılır? Adım Adım cPanel Rehberi](https://sorvia.net/blog/cpanel-nedir-nasil-kullanilir) <sub>· 2026-11-25</sub>
+- [Minecraft Sunucu Güvenliği: online-mode, OP, RCON ve Daha Fazlası](https://sorvia.net/blog/minecraft-sunucu-guvenligi) <sub>· 2026-11-25</sub>
+- [En İyi Minecraft Sunucu Eklentileri (Paper/Spigot) Rehberi](https://sorvia.net/blog/en-iyi-minecraft-sunucu-eklentileri) <sub>· 2026-11-25</sub>
 
 <sub>→ [All posts on sorvia.net/blog](https://sorvia.net/blog)</sub>
 <!-- JOURNAL:END -->
